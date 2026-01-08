@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Antrian SPMB - SMA Negeri 1 Magetan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="school-info">
+                    <h1>SMA Negeri 1 Magetan</h1>
+                    <h2>Sistem Antrian SPMB</h2>
+                    <p class="subtitle">Seleksi Penerimaan Murid Baru</p>
+                </div>
+            </div>
+            <div class="datetime">
+                <div id="current-date"></div>
+                <div id="current-time"></div>
+            </div>
+        </header>
+
+        <main>
+            <div class="layout">
+                <!-- Panel Admin -->
+                <section class="admin-panel">
+                    <h3><i class="fas fa-cogs"></i> Panel Admin</h3>
+                    
+                    <div class="control-section">
+                        <h4>Atur Nomor Antrian</h4>
+                        <div class="queue-control">
+                            <button id="prev-number" class="btn-control">
+                                <i class="fas fa-chevron-left"></i> Sebelumnya
+                            </button>
+                            <div class="current-display">
+                                <span class="label">Nomor Sekarang:</span>
+                                <span id="current-queue" class="queue-number">A001</span>
+                            </div>
+                            <button id="next-number" class="btn-control">
+                                Selanjutnya <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="set-manual">
+                            <label for="manual-queue">Set Manual:</label>
+                            <div class="input-group">
+                                <input type="text" id="manual-queue" placeholder="Contoh: A005">
+                                <button id="set-manual-btn">Set</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h4>Atur Operator Tujuan</h4>
+                        <div class="operator-control">
+                            <div class="operator-grid">
+                                <!-- Operator akan di-generate oleh JavaScript -->
+                            </div>
+                            <div class="selected-operator">
+                                <span class="label">Operator Terpilih:</span>
+                                <span id="selected-operator" class="operator-name">Operator 1</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="call-section">
+                        <button id="call-btn" class="call-button">
+                            <i class="fas fa-bullhorn"></i> PANGGIL ANTRIAN
+                        </button>
+                        <p class="instruction">Klik tombol untuk memanggil nomor antrian ke operator yang dipilih</p>
+                    </div>
+                    
+                    <div class="reset-section">
+                        <button id="reset-btn" class="reset-button">
+                            <i class="fas fa-redo"></i> Reset Antrian Hari Ini
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Tampilan Publik -->
+                <section class="public-display">
+                    <div class="display-header">
+                        <h3><i class="fas fa-users"></i> Tampilan Antrian</h3>
+                        <div class="status-indicator">
+                            <div class="status-dot active"></div>
+                            <span class="status-text">Sistem Aktif</span>
+                        </div>
+                    </div>
+                    
+                    <div class="now-serving">
+                        <div class="now-serving-label">SEDANG DILAYANI</div>
+                        <div class="now-serving-content">
+                            <div class="queue-display">
+                                <span class="queue-prefix">Antrian</span>
+                                <span id="display-queue" class="queue-number-large">A001</span>
+                            </div>
+                            <div class="operator-display">
+                                <i class="fas fa-user-tie"></i>
+                                <span id="display-operator">Operator 1</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="next-queue">
+                        <div class="next-label">Berikutnya Akan Dipanggil</div>
+                        <div id="next-queue" class="next-number">A002</div>
+                    </div>
+                    
+                    <div class="operators-status">
+                        <h4><i class="fas fa-user-check"></i> Status Operator</h4>
+                        <div class="status-grid">
+                            <!-- Status operator akan di-generate oleh JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="announcement">
+                        <h4><i class="fas fa-info-circle"></i> Pengumuman</h4>
+                        <p>Silakan menunggu di ruang tunggu sampai nomor antrian Anda dipanggil. Pastikan dokumen Anda sudah lengkap.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2023 SMA Negeri 1 Magetan. Sistem Antrian SPMB v1.0</p>
+            <p class="footer-info">Jl. Pahlawan No. 123, Magetan | Telp: (0351) 123456</p>
+        </footer>
+    </div>
+
+    <!-- Audio untuk panggilan antrian -->
+    <audio id="call-sound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/286/286-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

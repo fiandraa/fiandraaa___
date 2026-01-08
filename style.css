@@ -1,0 +1,604 @@
+/* Reset dan Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    background: linear-gradient(90deg, #1a3a8f 0%, #2d5cc2 100%);
+    color: white;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #1a3a8f;
+}
+
+.school-info h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.school-info h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.school-info .subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.datetime {
+    text-align: right;
+    font-weight: 500;
+}
+
+#current-date {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+#current-time {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Layout Utama */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    padding: 30px;
+}
+
+/* Panel Admin */
+.admin-panel {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-panel h3 {
+    color: #1a3a8f;
+    margin-bottom: 25px;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-section {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.control-section h4 {
+    color: #444;
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+.queue-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-control {
+    background-color: #e9ecef;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-control:hover {
+    background-color: #1a3a8f;
+    color: white;
+}
+
+.current-display {
+    text-align: center;
+}
+
+.current-display .label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.queue-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a3a8f;
+}
+
+.set-manual {
+    margin-top: 20px;
+}
+
+.set-manual label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #1a3a8f;
+    outline: none;
+}
+
+.input-group button {
+    background-color: #1a3a8f;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.input-group button:hover {
+    background-color: #153076;
+}
+
+/* Operator Control */
+.operator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.operator-btn {
+    background-color: #e9ecef;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.operator-btn:hover {
+    background-color: #dae0e5;
+}
+
+.operator-btn.active {
+    background-color: #1a3a8f;
+    color: white;
+    border-color: #1a3a8f;
+}
+
+.selected-operator {
+    text-align: center;
+    padding: 15px;
+    background-color: #e8f4ff;
+    border-radius: 8px;
+}
+
+.selected-operator .label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.operator-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a3a8f;
+}
+
+/* Tombol Panggil */
+.call-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.call-button {
+    background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.call-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+}
+
+.call-button:active {
+    transform: translateY(0);
+}
+
+.instruction {
+    color: #666;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* Reset Button */
+.reset-section {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.reset-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.reset-button:hover {
+    background-color: #c82333;
+}
+
+/* Tampilan Publik */
+.public-display {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.display-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.public-display h3 {
+    color: #1a3a8f;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ccc;
+}
+
+.status-dot.active {
+    background-color: #28a745;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.status-text {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Now Serving */
+.now-serving {
+    background: linear-gradient(135deg, #1a3a8f 0%, #2d5cc2 100%);
+    border-radius: 15px;
+    padding: 25px;
+    color: white;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(26, 58, 143, 0.2);
+}
+
+.now-serving-label {
+    font-size: 18px;
+    margin-bottom: 15px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.now-serving-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.queue-display {
+    text-align: left;
+}
+
+.queue-prefix {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.queue-number-large {
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.operator-display {
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 15px 20px;
+    border-radius: 10px;
+}
+
+/* Next Queue */
+.next-queue {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.next-label {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.next-number {
+    font-size: 42px;
+    font-weight: 700;
+    color: #1a3a8f;
+}
+
+/* Status Operator */
+.operators-status {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.operators-status h4 {
+    color: #444;
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.status-item {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px 10px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.status-item:hover {
+    transform: translateY(-3px);
+}
+
+.status-item.active {
+    background-color: #e8f5e9;
+    border-left: 4px solid #28a745;
+}
+
+.status-item.inactive {
+    background-color: #f8f9fa;
+    border-left: 4px solid #6c757d;
+}
+
+.status-name {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.status-queue {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a3a8f;
+}
+
+.status-text {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Announcement */
+.announcement {
+    background-color: #fff3cd;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 5px solid #ffc107;
+}
+
+.announcement h4 {
+    color: #856404;
+    margin-bottom: 10px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.announcement p {
+    color: #856404;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px 40px;
+    background-color: #f8f9fa;
+    color: #666;
+    border-top: 1px solid #eee;
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+
+.footer-info {
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .datetime {
+        text-align: center;
+    }
+    
+    .now-serving-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .operator-grid, .status-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .queue-control {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .layout {
+        padding: 15px;
+    }
+    
+    .admin-panel, .public-display {
+        padding: 15px;
+    }
+    
+    .queue-number-large {
+        font-size: 48px;
+    }
+    
+    .operator-grid, .status-grid {
+        grid-template-columns: 1fr;
+    }
+}
